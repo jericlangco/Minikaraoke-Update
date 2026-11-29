@@ -10,22 +10,22 @@
       "unpacked": 53561394
     },
     {
-      "id": "zzint_a_net",
-      "title": "ZZ Interrupt Test A (network)",
-      "description": "Temporary interruption test - 5 songs",
-      "url": "https://drive.usercontent.google.com/download?id=1L34NV7M-YD-3I8T8QpmM9p7NFGRyuMwR&export=download&confirm=t",
-      "sha256": "b57a30797fe7a8f712cd9ae637d535ddfcc2c0ac5691aacdb2bc5f363721c831",
-      "size": 125830408,
-      "unpacked": 125829670
+      "id": "canary_a_add",
+      "title": "Canary A (temporary)",
+      "description": "Temporary test pack",
+      "url": "https://drive.usercontent.google.com/download?id=1nItiTonDj4ab-d8DJwBGlebk75nND5lF&export=download&confirm=t",
+      "sha256": "d052972d404e7722974035c11f97ce92533d108b3eaf838dd118aaa6acd90eac",
+      "size": 183,
+      "unpacked": 38
     },
     {
-      "id": "zzint_b_stop",
-      "title": "ZZ Interrupt Test B (force-stop)",
-      "description": "Temporary interruption test - 5 songs",
-      "url": "https://drive.usercontent.google.com/download?id=1FjPWsnXCXC9_zKaVKK4i3-0jgg8mGwwF&export=download&confirm=t",
-      "sha256": "8a8870c716199f27bb00a691bb4cd7249dd8c135fea35a5a912a68a5c53e2c7f",
-      "size": 125830413,
-      "unpacked": 125829675
+      "id": "canary_b_collide",
+      "title": "Canary B (temporary)",
+      "description": "Temporary test pack",
+      "url": "https://drive.usercontent.google.com/download?id=1knGOIOPdgys8uMjzv-Si1mJywJojHajP&export=download&confirm=t",
+      "sha256": "62e95f780d73d279e3fc8fbd08df598df5889d22a352ccb96e614f71f9f02f17",
+      "size": 372,
+      "unpacked": 105
     }
   ]
 }
