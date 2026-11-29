@@ -1,13 +1,388 @@
 {
   "packs": [
     {
+      "id": "midi_pack_001",
+      "title": "MIDI Pack 001 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1ovsNsVfza4gHf6RNcrqSEzp3_W0os68V&export=download&confirm=t",
+      "sha256": "c3e9cd5f7b17c6521b04edf5e37833f10f5d74808de969b321ee838ddd5c07e6",
+      "size": 38066777
+    },
+    {
+      "id": "midi_pack_002",
+      "title": "MIDI Pack 002 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1R42hWxTaQvBasmitcluHW07Lr_qz5rDG&export=download&confirm=t",
+      "sha256": "fc51b1be19bb37844f3e0eb5c491c30e3c87b9b4b88ba2af6f0aeae03b71d918",
+      "size": 35935537
+    },
+    {
+      "id": "midi_pack_003",
+      "title": "MIDI Pack 003 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1ymbo9RxWxbYHYfTRff2iNJG2uldX7-4M&export=download&confirm=t",
+      "sha256": "f6a307b5d15f3528eec460bd49e54a9f7147952154f1447e44e021d6d2523359",
+      "size": 35615739
+    },
+    {
+      "id": "midi_pack_004",
+      "title": "MIDI Pack 004 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1-jHUSUULuZjZqtzz1IbFKAHoLeyI5wDE&export=download&confirm=t",
+      "sha256": "8a47480504db772e2b8c094c4db2a5a14f927c12a6f48fe145751b0bb75d8ee0",
+      "size": 36927463
+    },
+    {
+      "id": "midi_pack_005",
+      "title": "MIDI Pack 005 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1ILSkdAPteYEFot1Bu5YCyC9sEWNxzHFB&export=download&confirm=t",
+      "sha256": "a14d569ad7b9fa35e3af2332e07a437271d64566898d239107e52d43e56afc89",
+      "size": 35969257
+    },
+    {
+      "id": "midi_pack_006",
+      "title": "MIDI Pack 006 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1isA8QHFIVr-3CE_b5QVDr6XYz0gf0Hrt&export=download&confirm=t",
+      "sha256": "fc95efe696e5de4d6544cd7ab827bea58b9da4058135735c9ab2a020b77449a7",
+      "size": 47543998
+    },
+    {
+      "id": "midi_pack_007",
+      "title": "MIDI Pack 007 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=16qphXYweRRwEI2NG5vA-G6vQ81bd3qXe&export=download&confirm=t",
+      "sha256": "02c637d16398239aacbfd8fb52fb676fd5f130778f8bd077f4387b9413b2b388",
+      "size": 47169864
+    },
+    {
+      "id": "midi_pack_008",
+      "title": "MIDI Pack 008 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1-_mtOerw2bgKg5R3qmO8Vcy4iFgRgOuA&export=download&confirm=t",
+      "sha256": "d0ecd84937011e8ac195507f1c9dc1e16f149217adf10a8bf0463a22125502a2",
+      "size": 46875388
+    },
+    {
+      "id": "midi_pack_009",
+      "title": "MIDI Pack 009 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1bBqA5-xd8JYDRR_CYVt7BbgeD8VtxiiX&export=download&confirm=t",
+      "sha256": "ab4b26f94c309e358f4151358afd9b1eefe8e0114fd521b59cd6669f70ed4aba",
+      "size": 47478953
+    },
+    {
+      "id": "midi_pack_010",
+      "title": "MIDI Pack 010 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1urQOIR77HXjz-hk0uJBFKSIrTw_loO2R&export=download&confirm=t",
+      "sha256": "3628abbd363d510f49ff1d5e8a5a61e6133740ab0932d6274d049850eb893d6c",
+      "size": 46952596
+    },
+    {
+      "id": "midi_pack_011",
+      "title": "MIDI Pack 011 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1qMrilGQtmWXAAiLSbZjibrOgO_HMVnj1&export=download&confirm=t",
+      "sha256": "27b3849aa76072fc68971de6d814b85480bd0bb966dcdffcc38dcc5c6bfc7cad",
+      "size": 56307937
+    },
+    {
+      "id": "midi_pack_012",
+      "title": "MIDI Pack 012 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=16d5jgc1GcdqpA3kBQrSogoG4VkKVagRh&export=download&confirm=t",
+      "sha256": "15a4bdbc0c362f0ad6c0f900859cd4ec4181828a5c828e2d4b4755aa62e0cfad",
+      "size": 55899610
+    },
+    {
+      "id": "midi_pack_013",
+      "title": "MIDI Pack 013 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1RLHYxLJiPgyvdlFmJ67K6RsvBjzZWVfu&export=download&confirm=t",
+      "sha256": "dedc6b19d326dce022abc412e3489143f36c86d6e4afcc18e3eeef77fc9ea0ea",
+      "size": 55934191
+    },
+    {
+      "id": "midi_pack_014",
+      "title": "MIDI Pack 014 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1G_wlKv7yHzqsv4dzf9Tk-tjeBR9spZW2&export=download&confirm=t",
+      "sha256": "b0cdf10ea14564c0b836bf784fdfafacdba57baab98543ab49cd9520c77919f4",
+      "size": 56033830
+    },
+    {
+      "id": "midi_pack_015",
+      "title": "MIDI Pack 015 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=12LjbcoVNCwihQEMYDVw_UQURj1VukNAV&export=download&confirm=t",
+      "sha256": "b962f75a8dedd0a47344368eeedc41e53ae8acf22acd2e007fa76ba14d507abf",
+      "size": 53763238
+    },
+    {
+      "id": "midi_pack_016",
+      "title": "MIDI Pack 016 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1ym92bu2lL9t9wvuKS1UONn7Cfy8YMR1h&export=download&confirm=t",
+      "sha256": "0fbc19ae9d754ebae07594849b20f8ca2a3a4a93cdf6c7d848d57824b5f997c2",
+      "size": 50003804
+    },
+    {
+      "id": "midi_pack_017",
+      "title": "MIDI Pack 017 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1yjT_3_DFD4A0E4u1eC1buZVU7m72_ujt&export=download&confirm=t",
+      "sha256": "907d0e467bb4fc5eb0dc81dd8ecb303e0eee04bc7393da50325d531cf4737213",
+      "size": 49592377
+    },
+    {
+      "id": "midi_pack_018",
+      "title": "MIDI Pack 018 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1PDp9OcbrHo6d-PK0ypWA9aY1rE-JhoGZ&export=download&confirm=t",
+      "sha256": "3c8c8c69489ed8af23b9b1409ddb37e34cb94270495d10dafed9b73224cbbbc5",
+      "size": 52243445
+    },
+    {
+      "id": "midi_pack_019",
+      "title": "MIDI Pack 019 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1zaiQwrDYTx8Lex2jJlSIWsR4UhVJfT6P&export=download&confirm=t",
+      "sha256": "c9ea6559184933bb916400d02ec0dc085c3d1e611c10e4ca1cd9e2239b04c660",
+      "size": 48475616
+    },
+    {
+      "id": "midi_pack_020",
+      "title": "MIDI Pack 020 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1sKdsfnAclARhFl2DRpb6uvr32R7LK35X&export=download&confirm=t",
+      "sha256": "1a574b312886113c412f91b9427c458f7859c3725ee8376f912b531fdbe5d266",
+      "size": 37603821
+    },
+    {
+      "id": "midi_pack_021",
+      "title": "MIDI Pack 021 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1vcQpOervbd1YLwy0iRXrt0ywjF0l-p9k&export=download&confirm=t",
+      "sha256": "d5b2986f7129b0a744e91be7ba4ebfac416bdcd4c9f651654fe53088bf13f920",
+      "size": 36654279
+    },
+    {
+      "id": "midi_pack_022",
+      "title": "MIDI Pack 022 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1aVi7lvbM8lzR-Mb-PAAb-B2XWfdE-TDJ&export=download&confirm=t",
+      "sha256": "c002561d923f11a0a1a60c8a5b0d94bd41ff015883b541f47e74c4bedf564467",
+      "size": 29307674
+    },
+    {
+      "id": "midi_pack_023",
+      "title": "MIDI Pack 023 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1Qbt6FKeiwW_RLZrXnixOjqVKPO9NyHTb&export=download&confirm=t",
+      "sha256": "ac6366656c063da9906022b1136b17f2af38c63be9f7928455179bfce843f095",
+      "size": 47337194
+    },
+    {
+      "id": "midi_pack_024",
+      "title": "MIDI Pack 024 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1ELVe484wHU0LR9UVFNfLIP8emdMEeG1I&export=download&confirm=t",
+      "sha256": "df51cc7d7266217b6b7dea18a09c45d0a66051f0dbd7d683f40ffe4666af6f65",
+      "size": 41800883
+    },
+    {
+      "id": "midi_pack_025",
+      "title": "MIDI Pack 025 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=11UroUJrenHyoI9f8P2sleovVI9p-qm-i&export=download&confirm=t",
+      "sha256": "15ee4768d03c21bc285ae40907245214759e7d5bd0e056dacc666efb21241471",
+      "size": 42741700
+    },
+    {
+      "id": "midi_pack_026",
+      "title": "MIDI Pack 026 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1fgHWD815b6C12Pp2nS8X3HV8XDL9VtTm&export=download&confirm=t",
+      "sha256": "f2027475630c3b2a9fdf5247ffd1d40e8ef94d068f5e7c46547a4fb7691519f0",
+      "size": 39748931
+    },
+    {
+      "id": "midi_pack_027",
+      "title": "MIDI Pack 027 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=15UaYvezdBxt9ayoLO8nHV9qGdr7vUKRg&export=download&confirm=t",
+      "sha256": "f1fa2865148b3dbac12e7b9116ac91e4d6538a8db065ceca88d34f696160239c",
+      "size": 30313788
+    },
+    {
+      "id": "midi_pack_028",
+      "title": "MIDI Pack 028 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1PtSQ-Zoy0fJOeeHd0hRupxdYWA5uho9M&export=download&confirm=t",
+      "sha256": "200c4ed45e8c7a4388443978ef2f51e3249e0f22cf183176a67cc32292fa8efa",
+      "size": 37783078
+    },
+    {
+      "id": "midi_pack_029",
+      "title": "MIDI Pack 029 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1wRyoMTKNCI6iZqNnUQ1E35801vo_hTx4&export=download&confirm=t",
+      "sha256": "3425cd78fd099caca452a62f3600cd7c48f1640137ecf0dfe279d9234f48387d",
+      "size": 43474085
+    },
+    {
+      "id": "midi_pack_030",
+      "title": "MIDI Pack 030 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1JvsoL-JxqBJ1K5mmXT17ksspWQtC2dCm&export=download&confirm=t",
+      "sha256": "6699e412cafebc37ae6280b9daad025c910d0c571e742222395f0f7352dcb35e",
+      "size": 48716266
+    },
+    {
+      "id": "midi_pack_031",
+      "title": "MIDI Pack 031 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=15CR7y3u30St8R558K7nzRkHpxQhDyUZI&export=download&confirm=t",
+      "sha256": "882179211730920d77a53abbab6f9cb3ba4f105d7fa1150024ab9de1c5772410",
+      "size": 45837658
+    },
+    {
+      "id": "midi_pack_032",
+      "title": "MIDI Pack 032 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1eLHz_pT8MLC1BQW1a_ppfXP2F8OjRkea&export=download&confirm=t",
+      "sha256": "7301056a778837cd3a3294f7060d94f1161fa5f01441fe5414adbdc806f6617a",
+      "size": 46545758
+    },
+    {
+      "id": "midi_pack_033",
+      "title": "MIDI Pack 033 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1Av7txCYAXqe_kTr-w6EkIFZsObP-fZ5j&export=download&confirm=t",
+      "sha256": "5dae68170f9506ac76c576cc540a2a6618e81fd6cdfc9b7cd3073dabc5b4aaa2",
+      "size": 46167838
+    },
+    {
+      "id": "midi_pack_034",
+      "title": "MIDI Pack 034 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1bUNh7YNcqVVkcExZaOX4wIJCAcBgpvnn&export=download&confirm=t",
+      "sha256": "1b58302566aa6d3850ca647ce149ca2446557dc4c948bb1e6d6e61892052115c",
+      "size": 46457542
+    },
+    {
+      "id": "midi_pack_035",
+      "title": "MIDI Pack 035 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1R02GqS9Mp7xTk5LzUWq8NeaDQhjXoMmQ&export=download&confirm=t",
+      "sha256": "c5678b6410c8906c9e1818125e7a9aef13e393686fefad64a065fc8a0862ee42",
+      "size": 28306426
+    },
+    {
+      "id": "midi_pack_036",
+      "title": "MIDI Pack 036 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1eXpv0Gr_Zf8FX69ezyz7RtSo4LXwT06B&export=download&confirm=t",
+      "sha256": "c361078155c6515e1a7d94cc9efeca07d87de10a574fc87ba36079d235251dca",
+      "size": 45824686
+    },
+    {
+      "id": "midi_pack_037",
+      "title": "MIDI Pack 037 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1ejeZFGaVdd-Rzr8Cpl-O2ieNyKhep7OP&export=download&confirm=t",
+      "sha256": "044507b106461e276d105acd6313de06866f92f10c0ea24ed1c88cf9cd0fd8f1",
+      "size": 45867832
+    },
+    {
+      "id": "midi_pack_038",
+      "title": "MIDI Pack 038 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1SYWFiyz0IbOgwH1aKSrmzCd8hy3E4izy&export=download&confirm=t",
+      "sha256": "c5df4ca66976565fa9ca215c821de0c3dd3182684c4088476b2e8ea47b9b19ca",
+      "size": 38362584
+    },
+    {
+      "id": "midi_pack_039",
+      "title": "MIDI Pack 039 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1Im5HNz6ub2AUVD1HxH0MnZEXti8jpoB5&export=download&confirm=t",
+      "sha256": "0f3d1ca9fd03d6de295e260f6fe0d74dd8ab9739d28c75053706dd014af8b85c",
+      "size": 38940001
+    },
+    {
+      "id": "midi_pack_040",
+      "title": "MIDI Pack 040 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1Y3p9RmIyJFC7qT8l2kUyvPxZv7nqXBRF&export=download&confirm=t",
+      "sha256": "4527e719f5e7148f939c39f5ab32b22aa3350a9e240acd10fed27b5c0183fc18",
+      "size": 44087917
+    },
+    {
+      "id": "midi_pack_041",
+      "title": "MIDI Pack 041 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=11aAJRr31pOUHiEkxB45uVVOJdWidGLOv&export=download&confirm=t",
+      "sha256": "1bf53b58184a793d6004707d663137058575cc77a4e00aacc7be076ab1b63829",
+      "size": 39465157
+    },
+    {
+      "id": "midi_pack_042",
+      "title": "MIDI Pack 042 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1IOOxxSuzlMsyp6ZXs-GfbW200f_xiwox&export=download&confirm=t",
+      "sha256": "c382092b88dad2c4ea1e32332e4f628fb51ab7cbe4a16c92084a1461d6ee6396",
+      "size": 48354309
+    },
+    {
+      "id": "midi_pack_043",
+      "title": "MIDI Pack 043 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1hoNDjv8C_5ZdOZ4lJjbQ5Os_TzjsDVLW&export=download&confirm=t",
+      "sha256": "ae054fb7da229adfbc285849daf4e60e256e61750bc399b8d2e8417655506ed4",
+      "size": 52618297
+    },
+    {
+      "id": "midi_pack_044",
+      "title": "MIDI Pack 044 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1TtknmiocFGjy2nI4NFg91xAySpxRPpoG&export=download&confirm=t",
+      "sha256": "59a3fc0385a0d3062a52342bcce83bb8da114f770b6c09de83101b3835097d04",
+      "size": 59724517
+    },
+    {
+      "id": "midi_pack_045",
+      "title": "MIDI Pack 045 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1Dz9Hqbqpy03CD8Rr5TZdBraHLMtuf7aU&export=download&confirm=t",
+      "sha256": "f5eaeb10c040c77c9b56f1c899e2abb570290f2a4c85f1267f439ffd675f5244",
+      "size": 58193127
+    },
+    {
+      "id": "midi_pack_046",
+      "title": "MIDI Pack 046 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1Sgf53pAJWM2o6hT_anvuo5aceYO2-qSx&export=download&confirm=t",
+      "sha256": "27e73fed75174e6afdf5c55960277ebc5bac63021dfbe05a1dad4d4f41165085",
+      "size": 51473138
+    },
+    {
+      "id": "midi_pack_047",
+      "title": "MIDI Pack 047 (1000 songs)",
+      "description": "1000 MIDI songs",
+      "url": "https://drive.usercontent.google.com/download?id=1yw12RN-C0lNqcTVUhScnXf2v-HibA9AL&export=download&confirm=t",
+      "sha256": "1d55a1435752ecd164c9cd91d15c84dc3ae0dfb4936ab329e6152d8fb160f242",
+      "size": 46416592
+    },
+    {
       "id": "midi_pack_048",
       "title": "MIDI Pack 048 (997 songs)",
       "description": "997 MIDI songs",
       "url": "https://drive.usercontent.google.com/download?id=12XyRnTPMi_5OIaXqu0e4mFHgqUWZWyMj&export=download&confirm=t",
       "sha256": "b039e9bc2fe70df63113834613dce28a1b59f88fde5646205ad464647c0ab9d9",
-      "size": 53736756,
-      "unpacked": 53561394
+      "size": 53736756
     }
   ]
 }
