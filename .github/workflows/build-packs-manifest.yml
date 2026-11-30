@@ -1,0 +1,48 @@
+
+name: Build MIDI packs manifest
+
+# Run manually from the Actions tab.
+# Reads catalog.json and packs.json only.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Start with test-pack-001. Use all-packs only after the test passes."
+        type: choice
+        default: test-pack-001
+        options:
+          - test-pack-001
+          - all-packs
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download, verify and build the manifest
+        env:
+          MODE: ${{ inputs.mode }}
+        run: python build_packs_manifest.py --mode "$MODE" --out-dir generated
+
+      - name: Show the report on the run page
+        if: always()
+        run: cat generated/report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload the result
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: midi-manifest-${{ inputs.mode }}
+          path: generated/
+          if-no-files-found: warn
+          
