@@ -1,7 +1,8 @@
+
 {
-  "version": "1.14.4",
-  "versionCode": 11404,
-  "apkUrl": "https://github.com/jericlangco/Minikaraoke-Update/releases/download/1.14.4/Mini_Karaoke_1.14.4.apk",
-  "releaseNotes": "Mini Karaoke v1.14.4 update.",
-  "releasePage": "https://github.com/jericlangco/Minikaraoke-Update/releases/tag/1.14.4"
+  "version": "1.14.5",
+  "versionCode": 11405,
+  "apkUrl": "https://github.com/jericlangco/Minikaraoke-Update/releases/download/1.14.5/Mini_Karaoke_1.14.5_SIGNED.apk",
+  "releaseNotes": "Mini Karaoke v1.14.5 update.",
+  "releasePage": "https://github.com/jericlangco/Minikaraoke-Update/releases/tag/1.14.5"
 }
