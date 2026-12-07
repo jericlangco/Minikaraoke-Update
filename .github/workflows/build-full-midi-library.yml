@@ -1,0 +1,208 @@
+name: Build Complete MIDI Library Archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  MIDI_EXPECTED_SONGS: '47997'
+
+jobs:
+  build-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download, verify, combine, and validate all MIDI packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import urllib.request
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          ROOT = Path('midi-library')
+          WORK = Path('midi-library-build')
+          DOWNLOADS = WORK / 'downloads'
+          EXTRACTED = WORK / 'extracted'
+          OUTPUT = Path('output')
+          EXPECTED_SONGS = int(os.environ['MIDI_EXPECTED_SONGS'])
+          MIDI_EXTS = {'.mid', '.midi', '.kar', '.smf'}
+
+          for directory in (DOWNLOADS, EXTRACTED, OUTPUT):
+              directory.mkdir(parents=True, exist_ok=True)
+
+          catalogue_path = ROOT / 'packs.json'
+          if not catalogue_path.is_file():
+              raise SystemExit('midi-library/packs.json was not found in this repository checkout.')
+          catalogue = json.loads(catalogue_path.read_text(encoding='utf-8'))
+          packs = catalogue.get('packs')
+          if not isinstance(packs, list) or len(packs) != 48:
+              raise SystemExit(f"Expected 48 source packs; found {len(packs) if isinstance(packs, list) else 'invalid catalogue'}")
+
+          midi_files = []
+          seen_paths = set()
+          total_downloaded = 0
+
+          def safe_member(name):
+              normalized = name.replace(chr(92), '/')
+              path = PurePosixPath(normalized)
+              if path.is_absolute() or not path.parts or any(part in ('', '.', '..') for part in path.parts):
+                  raise ValueError(f'Unsafe ZIP entry path: {name!r}')
+              if re.match(r'^[A-Za-z]:', normalized):
+                  raise ValueError(f'Drive-qualified ZIP entry path: {name!r}')
+              return path
+
+          def sha256_file(path):
+              digest = hashlib.sha256()
+              with path.open('rb') as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b''):
+                      digest.update(block)
+              return digest.hexdigest()
+
+          for index, pack in enumerate(packs, 1):
+              pack_id = pack.get('id', '')
+              url = pack.get('url', '')
+              expected_hash = pack.get('sha256', '').lower()
+              expected_size = int(pack.get('size', 0))
+              if not re.fullmatch(r'[a-z0-9_-]{1,40}', pack_id):
+                  raise SystemExit(f'Invalid pack ID at catalogue position {index}')
+              if not url.startswith('https://'):
+                  raise SystemExit(f'Invalid HTTPS URL for {pack_id}')
+              if not re.fullmatch(r'[0-9a-f]{64}', expected_hash) or expected_size <= 0:
+                  raise SystemExit(f'Missing or invalid size/hash for {pack_id}')
+
+              archive_path = DOWNLOADS / f'{pack_id}.zip'
+              request = urllib.request.Request(url, headers={'User-Agent': 'MiniKaraoke-MIDI-Library-Builder/1.0'})
+              print(f'[{index}/48] Downloading {pack_id}; expected {expected_size:,} bytes', flush=True)
+              try:
+                  with urllib.request.urlopen(request, timeout=180) as response, archive_path.open('wb') as output_stream:
+                      shutil.copyfileobj(response, output_stream, length=1024 * 1024)
+              except Exception as exc:
+                  raise SystemExit(f'Download failed for {pack_id}: {exc}')
+
+              actual_size = archive_path.stat().st_size
+              if actual_size != expected_size:
+                  raise SystemExit(f'Size mismatch for {pack_id}: expected {expected_size}, got {actual_size}')
+              actual_hash = sha256_file(archive_path)
+              if actual_hash != expected_hash:
+                  raise SystemExit(f'SHA-256 mismatch for {pack_id}: expected {expected_hash}, got {actual_hash}')
+              total_downloaded += actual_size
+
+              pack_root = EXTRACTED / pack_id
+              pack_root.mkdir(parents=True, exist_ok=True)
+              pack_count = 0
+              try:
+                  with zipfile.ZipFile(archive_path, 'r') as source_zip:
+                      corrupt = source_zip.testzip()
+                      if corrupt:
+                          raise SystemExit(f'CRC failure in {pack_id}: {corrupt}')
+                      for info in source_zip.infolist():
+                          if info.is_dir():
+                              continue
+                          relative = safe_member(info.filename)
+                          if relative.suffix.lower() not in MIDI_EXTS:
+                              continue
+                          parts = list(relative.parts)
+                          if parts and parts[0].lower() == 'songs':
+                              parts = parts[1:]
+                          if not parts:
+                              continue
+                          archive_name = str(PurePosixPath('songs', pack_id, *parts))
+                          key = archive_name.casefold()
+                          if key in seen_paths:
+                              raise SystemExit(f'Duplicate destination path: {archive_name}')
+                          seen_paths.add(key)
+                          target = pack_root.joinpath(*parts)
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          with source_zip.open(info, 'r') as src, target.open('wb') as dst:
+                              shutil.copyfileobj(src, dst, length=1024 * 1024)
+                          midi_files.append((target, archive_name))
+                          pack_count += 1
+              except zipfile.BadZipFile as exc:
+                  raise SystemExit(f'Invalid ZIP for {pack_id}: {exc}')
+
+              if pack_count == 0:
+                  raise SystemExit(f'No MIDI files found in {pack_id}')
+              print(f'Validated {pack_id}: {pack_count} MIDI files', flush=True)
+              archive_path.unlink()
+
+          if len(midi_files) != EXPECTED_SONGS:
+              raise SystemExit(f'Song count mismatch: expected {EXPECTED_SONGS}, found {len(midi_files)}')
+
+          output_zip = OUTPUT / 'MiniKaraoke_Full_MIDI_Library_47997.zip'
+          print(f'Creating archive containing {len(midi_files)} MIDI files...', flush=True)
+          with zipfile.ZipFile(output_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9, allowZip64=True) as destination:
+              for source, archive_name in midi_files:
+                  destination.write(source, archive_name)
+
+          with zipfile.ZipFile(output_zip, 'r') as verification_zip:
+              corrupt = verification_zip.testzip()
+              if corrupt:
+                  raise SystemExit(f'Final archive CRC check failed: {corrupt}')
+              final_files = [entry for entry in verification_zip.infolist()
+                             if not entry.is_dir() and PurePosixPath(entry.filename).suffix.lower() in MIDI_EXTS]
+              if len(final_files) != EXPECTED_SONGS:
+                  raise SystemExit(f'Final archive contains {len(final_files)} MIDI files, not {EXPECTED_SONGS}')
+
+          report = {
+              'archive': output_zip.name,
+              'songs': len(final_files),
+              'source_packs': len(packs),
+              'source_download_bytes': total_downloaded,
+              'archive_bytes': output_zip.stat().st_size,
+              'archive_sha256': sha256_file(output_zip),
+              'layout': 'songs/<pack-id>/<original-relative-path>',
+              'verified': True
+          }
+          (OUTPUT / 'archive-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(report, indent=2), flush=True)
+          PY
+
+      - name: Publish archive as a GitHub Release asset when it fits GitHub's per-file limit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ARCHIVE='output/MiniKaraoke_Full_MIDI_Library_47997.zip'
+          SIZE="$(stat -c '%s' "$ARCHIVE")"
+          # Keep a margin below GitHub's 2 GiB per-release-asset limit.
+          if [ "$SIZE" -le 1900000000 ]; then
+            TAG='midi-library-full-47997'
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "Release $TAG already exists; refusing to overwrite it."
+              exit 1
+            fi
+            gh release create "$TAG" "$ARCHIVE" 'output/archive-report.json' \
+              --title 'Mini Karaoke Full MIDI Library (47,997 songs)' \
+              --notes 'Verified all-in-one MIDI library archive built from the 48 catalogue packs. See archive-report.json for SHA-256 and size.'
+          else
+            echo "Archive is $SIZE bytes, above the safe release-asset threshold. It will be uploaded as a workflow artifact instead."
+          fi
+
+      - name: Upload verified archive and report as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiniKaraoke-Full-MIDI-Library-47997
+          path: |
+            output/MiniKaraoke_Full_MIDI_Library_47997.zip
+            output/archive-report.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
