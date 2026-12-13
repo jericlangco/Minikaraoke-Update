@@ -1,0 +1,100 @@
+name: Mini Karaoke Remote Control
+
+on:
+  workflow_dispatch:
+    inputs:
+      status:
+        description: Choose whether Mini Karaoke should be enabled or disabled
+        required: true
+        type: choice
+        options:
+          - enabled
+          - disabled
+      message:
+        description: Message shown when the app is disabled
+        required: false
+        default: Mini Karaoke is temporarily unavailable. Please try again later.
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mini-karaoke-remote-control-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify key, create signed status, and prepare publication
+        env:
+          STATUS: ${{ inputs.status }}
+          MESSAGE: ${{ inputs.message }}
+          PRIVATE_KEY: ${{ secrets.MINIKARAOKE_REMOTE_CONTROL_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PRIVATE_KEY}" ]; then
+            echo "::error::Missing repository secret MINIKARAOKE_REMOTE_CONTROL_PRIVATE_KEY"
+            exit 1
+          fi
+
+          PRIVATE_KEY_FILE="$RUNNER_TEMP/remote-control-private.pem"
+          DERIVED_PUBLIC_FILE="$RUNNER_TEMP/derived-public.pem"
+          SIGNATURE_FILE="$RUNNER_TEMP/config.sig.bin"
+          trap 'rm -f "$PRIVATE_KEY_FILE" "$DERIVED_PUBLIC_FILE" "$SIGNATURE_FILE"' EXIT
+
+          umask 077
+          printf '%s' "$PRIVATE_KEY" > "$PRIVATE_KEY_FILE"
+          openssl pkey -in "$PRIVATE_KEY_FILE" -check -noout
+          openssl pkey -in "$PRIVATE_KEY_FILE" -pubout -out "$DERIVED_PUBLIC_FILE"
+          if ! cmp -s "$DERIVED_PUBLIC_FILE" remote-control/public-key.pem; then
+            echo "::error::Signing key does not match remote-control/public-key.pem."
+            exit 1
+          fi
+
+          mkdir -p remote-control
+          python3 - <<'PY'
+          import json, os, pathlib, time
+          path = pathlib.Path("remote-control/config.json")
+          sequence = 1
+          if path.exists():
+              old = json.loads(path.read_text(encoding="utf-8"))
+              old_sequence = old.get("sequence")
+              if not isinstance(old_sequence, int) or old_sequence < 1:
+                  raise SystemExit("Existing config has an invalid sequence; refusing to overwrite.")
+              sequence = old_sequence + 1
+          config = {
+              "schemaVersion": 1,
+              "sequence": sequence,
+              "enabled": os.environ["STATUS"] == "enabled",
+              "message": os.environ.get("MESSAGE", "").strip()[:240],
+              "issuedAt": int(time.time())
+          }
+          path.write_text(json.dumps(config, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+          PY
+
+          openssl dgst -sha256 -sign "$PRIVATE_KEY_FILE" -out "$SIGNATURE_FILE" remote-control/config.json
+          python3 - "$SIGNATURE_FILE" remote-control/config.sig <<'PY'
+          import base64, pathlib, sys
+          signature = pathlib.Path(sys.argv[1]).read_bytes()
+          pathlib.Path(sys.argv[2]).write_text(base64.b64encode(signature).decode("ascii") + "\n", encoding="ascii")
+          PY
+
+          echo "Signed remote status prepared. Sequence:"
+          python3 -c 'import json; print(json.load(open("remote-control/config.json", encoding="utf-8"))["sequence"])'
+
+      - name: Commit signed status to public main branch
+        env:
+          STATUS: ${{ inputs.status }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add remote-control/config.json remote-control/config.sig
+          git commit -m "Publish Mini Karaoke remote status ($STATUS)"
+          git push origin HEAD:refs/heads/main
