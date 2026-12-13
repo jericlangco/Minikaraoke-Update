@@ -1,0 +1,37 @@
+name: Verify Mini Karaoke Remote-Control Key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify private key matches public key
+        env:
+          PRIVATE_KEY: ${{ secrets.MINIKARAOKE_REMOTE_CONTROL_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PRIVATE_KEY}" ]; then
+            echo "::error::Secret MINIKARAOKE_REMOTE_CONTROL_PRIVATE_KEY is missing or empty in this repository."
+            exit 1
+          fi
+          PRIVATE_KEY_FILE="$RUNNER_TEMP/remote-control-private.pem"
+          DERIVED_PUBLIC_FILE="$RUNNER_TEMP/derived-public.pem"
+          trap 'rm -f "$PRIVATE_KEY_FILE" "$DERIVED_PUBLIC_FILE"' EXIT
+          umask 077
+          printf '%s' "$PRIVATE_KEY" > "$PRIVATE_KEY_FILE"
+          openssl pkey -in "$PRIVATE_KEY_FILE" -check -noout
+          openssl pkey -in "$PRIVATE_KEY_FILE" -pubout -out "$DERIVED_PUBLIC_FILE"
+          if ! cmp -s "$DERIVED_PUBLIC_FILE" remote-control/public-key.pem; then
+            echo "::error::Private key does not match remote-control/public-key.pem."
+            exit 1
+          fi
+          echo "SUCCESS: private key matches the public key in this public update repository."
