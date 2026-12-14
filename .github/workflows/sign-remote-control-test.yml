@@ -1,0 +1,81 @@
+name: Sign Mini Karaoke isolated remote-control test config
+
+on:
+  workflow_dispatch:
+    inputs:
+      status:
+        description: Test-only remote-control state
+        required: true
+        type: choice
+        options:
+          - enabled
+          - disabled
+      message:
+        description: Test-only status message
+        required: false
+        default: Remote-control test is disabled.
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mini-karaoke-remote-control-test-signing
+  cancel-in-progress: false
+
+jobs:
+  sign-test-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify test-only signing key and sign test config
+        env:
+          STATUS: ${{ inputs.status }}
+          MESSAGE: ${{ inputs.message }}
+          PRIVATE_KEY: ${{ secrets.MINIKARAOKE_REMOTE_CONTROL_TEST_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "${PRIVATE_KEY}" || { echo "::error::Missing test-only signing secret"; exit 1; }
+          KEY="$RUNNER_TEMP/test-private.pem"
+          PUB="$RUNNER_TEMP/test-derived-public.pem"
+          SIG="$RUNNER_TEMP/test-config.sig"
+          trap 'rm -f "$KEY" "$PUB" "$SIG"' EXIT
+          umask 077
+          printf '%s' "$PRIVATE_KEY" > "$KEY"
+          openssl pkey -in "$KEY" -check -noout
+          openssl pkey -in "$KEY" -pubout -out "$PUB"
+          cmp -s "$PUB" remote-control-test/public-key.pem || { echo "::error::Test key does not match remote-control-test/public-key.pem"; exit 1; }
+          python3 - <<'PY'
+          import json, os, pathlib, time
+          p = pathlib.Path("remote-control-test/config.json")
+          sequence = 1
+          if p.exists():
+              old = json.loads(p.read_text(encoding="utf-8"))
+              n = old.get("sequence")
+              if not isinstance(n, int) or n < 1:
+                  raise SystemExit("Invalid existing test sequence; refusing to overwrite.")
+              sequence = n + 1
+          config = {
+              "schemaVersion": 1,
+              "sequence": sequence,
+              "enabled": os.environ["STATUS"] == "enabled",
+              "message": os.environ.get("MESSAGE", "").strip()[:240],
+              "issuedAt": int(time.time())
+          }
+          p.write_text(json.dumps(config, sort_keys=True, separators=(",", ":")) + "\\n", encoding="utf-8")
+          PY
+          openssl dgst -sha256 -sign "$KEY" -out "$SIG" remote-control-test/config.json
+          base64 -w0 "$SIG" > remote-control-test/config.sig
+          printf '\\n' >> remote-control-test/config.sig
+      - name: Publish only isolated test configuration
+        env:
+          STATUS: ${{ inputs.status }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add remote-control-test/config.json remote-control-test/config.sig
+          git commit -m "Publish isolated remote-control test status ($STATUS)"
+          git push origin HEAD:refs/heads/main
