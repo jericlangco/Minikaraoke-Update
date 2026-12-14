@@ -1,0 +1,54 @@
+name: Publish isolated Mini Karaoke remote-control test config
+on:
+  workflow_dispatch:
+    inputs:
+      status:
+        description: Test-only remote-control status
+        required: true
+        type: choice
+        options: [enabled, disabled]
+      message:
+        description: Optional message shown by the isolated test app
+        required: false
+        type: string
+        default: ""
+permissions:
+  contents: write
+jobs:
+  publish-test-config:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify test-only signing key and publish signed config
+        env:
+          TEST_PRIVATE_KEY: ${{ secrets.MINIKARAOKE_REMOTE_CONTROL_TEST_PRIVATE_KEY }}
+          STATUS: ${{ inputs.status }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          test -n "$TEST_PRIVATE_KEY" || { echo "Missing MINIKARAOKE_REMOTE_CONTROL_TEST_PRIVATE_KEY Actions secret"; exit 1; }
+          printf '%s\n' "$TEST_PRIVATE_KEY" > "$RUNNER_TEMP/test-private.pem"
+          chmod 600 "$RUNNER_TEMP/test-private.pem"
+          openssl pkey -in "$RUNNER_TEMP/test-private.pem" -pubout -out "$RUNNER_TEMP/derived-public.pem"
+          diff -u remote-control-test/public-key.pem "$RUNNER_TEMP/derived-public.pem"
+          python3 - <<'PY'
+          import json, os, pathlib, time
+          p=pathlib.Path("remote-control-test/config.json")
+          old=json.loads(p.read_text()) if p.exists() else {"sequence":0}
+          seq=int(old.get("sequence",0))+1
+          msg=os.environ.get("MESSAGE","").strip()
+          if len(msg)>240: raise SystemExit("Message must be 240 characters or fewer")
+          payload={"schemaVersion":1,"sequence":seq,"issuedAt":int(time.time()),"enabled":os.environ["STATUS"]=="enabled","message":msg}
+          pathlib.Path("remote-control-test/config.json").write_text(json.dumps(payload,sort_keys=True,separators=(",",":"))+"\n")
+          print("Prepared test-only config sequence",seq,"status",os.environ["STATUS"])
+          PY
+          openssl dgst -sha256 -sign "$RUNNER_TEMP/test-private.pem" -out "$RUNNER_TEMP/config.sig" remote-control-test/config.json
+          base64 -w0 "$RUNNER_TEMP/config.sig" > remote-control-test/config.sig
+          printf '\n' >> remote-control-test/config.sig
+          openssl dgst -sha256 -verify remote-control-test/public-key.pem -signature "$RUNNER_TEMP/config.sig" remote-control-test/config.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add remote-control-test/config.json remote-control-test/config.sig
+          git commit -m "Publish isolated remote-control test config: $STATUS"
+          git push
+          rm -f "$RUNNER_TEMP/test-private.pem" "$RUNNER_TEMP/derived-public.pem" "$RUNNER_TEMP/config.sig"
