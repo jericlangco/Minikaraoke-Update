@@ -52,7 +52,11 @@ jobs:
           p = pathlib.Path("remote-control-test/config.json")
           sequence = 1
           if p.exists():
-              old = json.loads(p.read_text(encoding="utf-8"))
+              raw = p.read_text(encoding="utf-8")
+              # Repair the literal backslash-n suffix left by the earlier workflow.
+              while raw.endswith("\\n"):
+                  raw = raw[:-2]
+              old = json.loads(raw)
               n = old.get("sequence")
               if not isinstance(n, int) or n < 1:
                   raise SystemExit("Invalid existing test sequence; refusing to overwrite.")
