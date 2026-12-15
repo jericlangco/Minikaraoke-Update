@@ -1,8 +1,8 @@
 {
-  "version": "1.14.6",
-  "versionCode": 11406,
-  "apkUrl": "https://github.com/jericlangco/Minikaraoke-Update/releases/download/1.14.6/Mini_Karaoke_1.14.6_SIGNED.apk",
-  "sha256": "ec48f000c5a3c2e335fd382719a308ec3803c019dde4878a37e2c5925609b4e1",
-  "releaseNotes": "Mini Karaoke v1.14.6 production update. Adds remotely managed activation control and includes tested app upgrades and features.",
-  "releasePage": "https://github.com/jericlangco/Minikaraoke-Update/releases/tag/1.14.6"
+  "version": "1.14.7",
+  "versionCode": 11407,
+  "apkUrl": "https://github.com/jericlangco/Minikaraoke-Update/releases/download/1.14.7/Mini_Karaoke_1.14.7_SIGNED.apk",
+  "sha256": "39190c2be134854ac23bde125f2bb1e9f7f874f707b592288fc987b50ca12d02",
+  "releaseNotes": "Mini Karaoke v1.14.7 production update. Fixes stale update-state handling and installed-version labels.",
+  "releasePage": "https://github.com/jericlangco/Minikaraoke-Update/releases/tag/1.14.7"
 }
